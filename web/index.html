@@ -4,39 +4,36 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldrush: how a game bot went from 14 wins to 18</title>
 <meta name="description" content="Nine versions of a Cambridge Battlecode bot, what changed in each, and the ideas that failed.">
-<link rel="stylesheet" href="theme.css">
-<style>
-.runs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}.runs button{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px;min-height:0}.stackbar{display:grid;grid-template-rows:repeat(18,1fr);gap:3px;height:270px}.stackbar i{background:var(--line)}.stackbar i.w{background:var(--muted)}.runs button[aria-pressed=true] .stackbar i.w{background:var(--red)}.runs button[aria-pressed=true]{background:var(--surface);color:var(--text);border-color:var(--text)}
-.runs .n{font:700 20px/1 var(--mono)}.detail{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;min-height:150px}
-@media(max-width:780px){.runs{gap:3px}.runs button{padding:8px 2px;text-align:center}.runs .n{font-size:15px}.stackbar{height:190px;gap:2px}.detail{grid-template-columns:1fr;gap:10px}}
-</style>
+<meta name="theme-color" content="#8ad1e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h2v5H7v2H1V7H0V2h2z' fill='%23ffc928'/%3E%3Cpath d='M2 2h2v1H3v1H2z' fill='%23fff0a0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
-<body><div class="wrap">
-<header class="top"><a class="mark" href="#">goldrush<b>_</b></a><nav><a href="#failed">What failed</a><a href="https://github.com/userVatsal/Cambridge-battlecode">GitHub</a></nav></header>
+<body>
+<div class="sky"><div class="wrap">
+  <header><a class="logo" href="#">Goldrush</a><nav><a href="#failed">What failed</a><a href="https://github.com/userVatsal/Cambridge-battlecode">GitHub</a></nav></header>
+  <div class="scene"><h1>Dig until it stops losing</h1><p class="lead">A bot that plays a team strategy game on its own. Each layer is a version, and each nugget is a win out of 18 games against the official starter bot.</p>
+  <svg viewBox="0 0 60 36" aria-hidden="true"><path d="M8 34h44v2H8zM14 14h4v20h-4zM42 14h4v20h-4zM10 10h40v5H10z" fill="#6b3f22"/><path d="M10 10h40v2H10z" fill="#8a5630"/><path d="M18 15h24v21H18z" fill="#1a0f12"/><path d="M29 15h2v10h-2z" fill="#cdb6a6"/><path d="M24 25h12v7H24z" fill="#5c6670"/><path d="M26 22h3v3h-3zm4-1h4v4h-4z" fill="#ffc928"/><path d="M25 32h3v3h-3zm7 0h3v3h-3z" fill="#2b2f36"/></svg></div>
+</div></div>
+<div class="turf"></div>
 <main>
-<h1>14 wins out of 18.<span>Nine versions in, 18.</span></h1>
-<p class="lead">A bot that plays a team strategy game on its own. New ideas were tested over 18 games and dropped if they lost.</p>
-<section class="tool" aria-label="Versions">
-<p class="muted" style="margin-bottom:16px">Each column is 18 games against the official starter bot, on 9 maps from both sides. Pick a version.</p>
-<div class="runs" id="runs"></div>
-<div class="detail" aria-live="polite"><div><h2 id="t"></h2><p class="muted" id="l"></p></div><div><p id="d"></p><p id="h"></p></div></div>
-</section>
-<section id="failed"><h2>Ideas that didn't make it</h2><p class="muted">A change needs at least 10 wins out of 18 against the previous version. These didn't get there.</p><div class="table"><table><thead><tr><th>Idea</th><th class="n">Wins</th><th class="n">Against</th></tr></thead><tbody id="rej"></tbody></table></div>
-<p class="muted" style="margin-top:20px">18 games is a small sample, so 10 or 11 wins is a hint, not proof.</p></section>
-<section><h2>The lesson</h2><p>Rewriting the bot in C++ didn't make it win more: v5 drew 9 games each with v4. The gains came from watching lost games and finding the bug behind them.</p></section>
+<div id="mine"></div>
+<div class="deep"><div class="wrap">
+  <h2 id="failed">Dry holes</h2><p class="soft">A change needs at least 10 wins out of 18 against the previous version. These didn't get there.</p>
+  <ul class="dry" id="rej"></ul><p class="soft">18 games is a small sample, so 10 or 11 wins is a hint, not proof.</p>
+  <h2>What the digging showed</h2><p>Rewriting the bot in C++ didn't make it win more: v5 drew 9 games each with v4. The gains came from watching lost games and finding the bug behind them.</p>
+  <footer>Team Hidden Gold Clusters, Cambridge Battlecode, autumn 2026.</footer>
+</div></div>
 </main>
-<footer>Team Hidden Gold Clusters, Cambridge Battlecode, autumn 2026.</footer>
-</div>
 <script type="module">
 import { versions, rejected, TOTAL } from './data.js';
-const $ = (s) => document.querySelector(s); const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
-function pick(i) {
-  const v = versions[i]; [...$('#runs').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-  $('#t').textContent = v.title; $('#l').textContent = `${v.v}, written in ${v.lang}`; $('#d').textContent = v.text;
-  $('#h').textContent = v.h2h ? `Won ${v.h2h[0]} of ${TOTAL} against ${v.h2h[1]}.` : '';
-}
-versions.forEach((v, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', `${v.v}: ${v.wins} wins of ${TOTAL}`); const s = el('div', 'stackbar'); for (let k = TOTAL; k > 0; k--) s.append(el('i', k <= v.wins ? 'w' : '')); b.append(el('span', 'n', v.wins), s, el('span', '', v.v)); b.onclick = () => pick(i); $('#runs').append(b); });
-rejected.forEach(([n, w, a]) => { const r = el('tr'); r.append(el('td', '', n), el('td', 'n', `${w} of ${TOTAL}`), el('td', 'n', a)); $('#rej').append(r); });
-pick(5);
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const nuggets = (wins) => { const g = el('div', 'nug'); g.setAttribute('role', 'img'); g.setAttribute('aria-label', `${wins} wins out of ${TOTAL}`); for (let i = 0; i < TOTAL; i++) g.append(el('i', i < wins ? 'w' : '')); return g; };
+const soil = ['#8a5230', '#7e4a2f', '#72422e', '#663b2e', '#5a352e', '#4e2f2e', '#43292c', '#382229', '#2d1b23'];
+versions.forEach((v, i) => {
+  const s = el('section', 'layer'), w = el('div', 'wrap'), a = el('div'), t = el('div', 'txt'); s.style.setProperty('--c', soil[i]);
+  a.append(el('div', 'v', v.v), el('div', 'score', `${v.wins}/${TOTAL}`)); t.append(el('h3', '', v.title), el('p', '', v.text), el('small', '', v.h2h ? `${v.lang}. Won ${v.h2h[0]} of ${TOTAL} against ${v.h2h[1]}.` : v.lang));
+  w.append(a, nuggets(v.wins), t); s.append(w); document.querySelector('#mine').append(s);
+});
+rejected.forEach(([idea, wins, against]) => { const li = el('li'), d = el('div'); d.append(el('b', '', idea), el('span', 'soft', `${wins} of ${TOTAL} against ${against}`)); li.append(d, nuggets(wins)); document.querySelector('#rej').append(li); });
 </script>
 </body></html>

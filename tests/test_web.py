@@ -4,8 +4,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import config
 import pytest
+
+import config
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")

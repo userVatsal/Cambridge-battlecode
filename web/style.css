@@ -1,0 +1,18 @@
+@font-face{font-family:'Pixelify Sans';font-weight:400;font-display:swap;src:url('fonts/pixelify-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Pixelify Sans';font-weight:700;font-display:swap;src:url('fonts/pixelify-sans-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Chivo';font-weight:400;font-display:swap;src:url('fonts/chivo-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Chivo';font-weight:700;font-display:swap;src:url('fonts/chivo-latin-700-normal.woff2') format('woff2')}
+/* Goldrush: a mine. Each version digs one layer deeper, and every nugget is a game won. */
+:root{--sky:#8ad1e8;--gold:#ffc928;--text:#fff6e6}
+*{box-sizing:border-box}body{margin:0;background:#1a0f12;color:var(--text);font:400 18px/1.5 Chivo,system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.sky{background:var(--sky);color:#2b1712}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}.logo,h1,h2,h3,.v,.score{font-family:'Pixelify Sans',monospace}.logo{font-size:28px;font-weight:700;color:#2b1712;text-decoration:none}nav{display:flex;gap:18px}.sky a{color:#2b1712;font-weight:700}a{color:var(--gold);text-underline-offset:3px}
+h1{font-size:clamp(46px,8.4vw,98px);line-height:.92;font-weight:700;margin:30px 0 18px;max-width:12ch}h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 12px}h3{font-size:27px;line-height:1.1;margin:0 0 6px;font-weight:700}p{margin:0;max-width:62ch}.lead{font-size:20px;max-width:46ch;padding-bottom:110px}
+.scene{position:relative}.scene svg{position:absolute;right:0;bottom:0;width:min(300px,46%);shape-rendering:crispEdges}
+.turf{height:28px;background:repeating-linear-gradient(90deg,#4f9a3a 0 28px,#3f8230 28px 56px);border-bottom:14px solid #6b3f22}
+.layer{background:var(--c);border-bottom:8px solid rgb(0 0 0/.22)}.layer .wrap{display:grid;grid-template-columns:74px 1fr 1.1fr;gap:30px;align-items:center;padding-top:28px;padding-bottom:28px}
+.v{font-size:42px;line-height:1;font-weight:700}.score{font-size:22px;margin-top:10px}.nug{display:grid;grid-template-columns:repeat(9,1fr);gap:7px}.nug i{aspect-ratio:1;background:rgb(0 0 0/.34);clip-path:polygon(25% 0,75% 0,75% 12.5%,100% 12.5%,100% 75%,87.5% 75%,87.5% 100%,12.5% 100%,12.5% 87.5%,0 87.5%,0 25%,25% 25%)}.nug i.w{background:linear-gradient(135deg,#fff0a0 0 30%,var(--gold) 30% 74%,#d98b0c 74%)}
+.layer small{display:block;margin-top:10px;font-size:16px;color:#ffdf8a}.layer:hover .nug i.w{filter:brightness(1.12)}
+.deep{padding:78px 0 30px}.deep>.wrap>*+h2{margin-top:70px}.dry{list-style:none;padding:0;margin:26px 0 20px}.dry li{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center;padding:16px 0;border-top:4px solid #3a2328}.dry .nug{grid-template-columns:repeat(18,1fr);gap:3px}.dry .nug i{background:#3f272c}.dry b{display:block;font-size:19px}.soft{color:#cdb6a6}footer{padding:50px 0;color:#cdb6a6;font-size:16px}:focus-visible{outline:4px solid #fff;outline-offset:2px}
+@media(max-width:760px){.layer .wrap{grid-template-columns:64px 1fr;gap:14px 18px;padding-top:24px;padding-bottom:24px}.layer .txt{grid-column:1/-1}.dry li{grid-template-columns:1fr;gap:10px}.lead{padding-bottom:160px}.scene svg{width:210px}}
+.score{white-space:nowrap}.dry .nug i.w{background:#a8791a}
+.v,.score,h3{font-family:Chivo,system-ui,sans-serif;font-weight:700}h3{font-size:23px}.v{font-size:36px}

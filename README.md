@@ -1,98 +1,69 @@
-# Hidden Gold Clusters — Cambridge Battlecode 2026 Autumn
+# Goldrush
 
-Team **Hidden Gold Clusters** (UK students) · Event [`cambc2026a`](https://2026a.battlecode.co.uk) · 12 Oct – 18 Nov 2026
+**A bot that plays a strategy game on its own, improved over nine tested versions.**
 
-Our bot, **goldrush**, plays the Cambridge Battlecode MOBA-style farming game: draft champions,
-clear neutral camps, capture their gems and gold, and tribute gems at altars. First team to
-1,000 tributed gems wins.
+![Goldrush on a computer and a phone, drawn as a pixel gold mine](docs/images/showcase.png)
 
-The submitted bot is **C++** (`bots/goldrush-cpp`). The original **Python** bot
-(`bots/goldrush`) is kept as the behavioural reference and fallback; the two make the same
-decisions, file for file.
+Built by team **Hidden Gold Clusters** for [Cambridge Battlecode](https://2026a.battlecode.co.uk), autumn 2026. Two bots pick characters, clear camps, and race to hand in 1,000 gems. The bot has to make every decision by itself, within a strict computing limit.
 
-| Version | Language | vs official `starter-python` (9 maps × both sides) | Notes |
+## From 14 wins to 18
+
+![Nine layers of the mine, one for each version](docs/images/mine.png)
+
+Each version played 18 games against the official starter bot: nine maps, both sides.
+
+| Version | Language | Wins | What changed |
 | --- | --- | --- | --- |
-| v1 | Python | 14 / 18 | abilities, priority draft, item builds, safe banking |
-| v2 | Python | 17 / 18 | removed recall-to-shop trips (big tempo gain) |
-| v3 | Python | 17 / 18 | fixed two error types seen on the live ladder; zero errors |
-| v4 | Python | 17 / 18 | fixed champions getting stuck oscillating on ladder maps |
-| v5 | C++ | 17 / 18 | port of v4; 9 / 18 head-to-head vs v4 (equal); 0 out-of-fuel turns |
-| v6 | C++ | 18 / 18 | stay on spawn until healed (bug found vs the top UK team); 14 / 18 vs v5 |
-| v7 | C++ | 18 / 18 | Cassi+Issac-first draft copied from the top UK team; 10 / 18 vs v6 |
-| v8 | C++ | 18 / 18 | winners' draft (Cassi+Issac, Stellar, Ren, Tavi, Ryth) from 50 top-team games; 11 / 18 vs v7 |
-| v9 | **C++** | **18 / 18** | shop at 150 unspent gold (winners spend ~90% of gold, from 3,160 top-team games); 12 / 18 vs v8 |
+| v1 | Python | 14 | First working bot |
+| v2 | Python | 17 | Stopped going home to shop |
+| v3 | Python | 17 | Fixed two kinds of crash |
+| v4 | Python | 17 | Characters no longer get stuck |
+| v5 | C++ | 17 | Rewritten in C++ |
+| v6 | C++ | **18** | Stay home until healed |
+| v7 | C++ | **18** | Copied a top team's first pick |
+| v8 | C++ | **18** | Picked characters like the winners |
+| v9 | C++ | **18** | Shopping trips came back, after studying 3,160 games |
 
-## See the story
+## What I learned
 
-![How the bot improved over nine versions](docs/screenshot.png)
+**Rewriting it in C++ didn't make it win more.** v5 and v4 drew 9 games each. The gains came from watching lost games and finding the bug behind them.
 
-`web/` is a page showing every version, what changed, and the ideas that failed. Open it with
-`python3 -m http.server -d web 8000`, then go to <http://localhost:8000>.
+New ideas had to win at least 10 of 18 games against the previous version. These didn't:
 
-## Quick start
+![Three rejected ideas and how many games each won](docs/images/dry-holes.png)
+
+18 games is a small sample, so 10 or 11 wins is a hint, not proof.
+
+## Run it
+
+See the story as a web page:
 
 ```bash
-make setup                         # pip install cambc, SDK, toolchains, starter bots, map pool
-make match                         # goldrush-cpp vs starter-python on expanse
-make eval                          # every map, both sides: win table + errors + fuel warnings
-make bundle                        # dist/goldrush-cpp.zip, ready to upload
+git clone https://github.com/userVatsal/Cambridge-battlecode && cd Cambridge-battlecode
+python3 -m http.server -d web 8000     # then open http://localhost:8000
 ```
 
-Add `BOT=goldrush` to any command to use the Python bot instead.
+Play matches:
 
-## Submitting
-
-Upload `dist/goldrush-cpp.zip` on the platform's **Submit bot** page (language: **C++**), or
-`cambc login` once and then `make submit`.
-
-## Repository layout
-
-```
-bots/goldrush-cpp/src/  the bot that gets submitted (C++20, compiled to WebAssembly)
-  main.cpp              entry point: draft vs gameplay dispatch, crash guard, fuel warning
-  config.h              every tunable number: draft order, thresholds (item builds in economy.cpp)
-  state.h               per-champion memory kept between turns
-  draft.cpp             deterministic priority draft
-  bot.cpp               per-turn decision loop (the "brain")
-  combat.h/.cpp         targeting, basic attacks, abilities (damage, stun, reset, shield, heal)
-  economy.cpp           item builds, purchases and gem banking at altars
-  farming.cpp           which camp groups to clear; respawn memory; monolith avoidance
-  navigation.cpp        shortest-path movement on the engine's native bitboards
-bots/goldrush/src/      the same bot in Python (reference + fallback), one .py per .cpp
-bots/goldrush-vN/       frozen Python snapshots (regression opponents)
-bots/goldrush-cpp-vN/   frozen C++ snapshots (regression opponents)
-tools/run_matches.py    batch evaluator: all maps, both sides, JSON results, log checks
-tools/analyse_replays.py  summarise decoded ladder replays (see docs/MATCH_LOG.md)
-tools/fetch_matches.py  download top teams' ladder matches as JSON (`make scout`)
-tools/analyse_scout.py  team strength, draft lift and winners' spending from that data
-tools/snapshot.py       freeze a bot as <bot>-vN
-tests/                  unit tests for the Python bot's pure logic (no engine needed)
-docs/                   problem statement, strategy, ladder match log
-CLAUDE.md               working rules for AI agents and humans changing this repo
-.github/workflows/ci.yml  Python lint + tests, and a C++ build, on every push
+```bash
+make setup      # game engine, maps and starter bots
+make match      # one game against the starter bot
+make eval       # every map, both sides
+make bundle     # package it for upload
 ```
 
-The developer tools stay in Python: they run on your computer, not in the match, so their
-language does not affect the bot. `sdk/`, `cmake/`, `maps/` and `bots/starter-*` are
-regenerated by `cambc init` and `cambc maps pull`, so they are not committed.
+## Where things are
 
-## Editors
+| Path | What's there |
+| --- | --- |
+| `bots/goldrush-cpp/src/` | The C++ bot that gets submitted |
+| `bots/goldrush/src/` | The same bot in Python |
+| `tools/` | Match runner and analysis of other teams' games |
+| `web/` | The mine |
+| [`CHANGELOG.md`](CHANGELOG.md) | Every experiment, including the failures |
+| [`docs/GUIDE.md`](docs/GUIDE.md) | Full setup, editor and workflow guide |
+| [`docs/MATCH_LOG.md`](docs/MATCH_LOG.md) | What each batch of matches taught us |
 
-- **C++ bot:** [CLion](https://www.jetbrains.com/clion/). Run `make build` once, then in CLion
-  choose **File → Open**, pick `bots/goldrush-cpp/compile_commands.json` and **Open as Project**.
-- **Python bot and tools:** PyCharm, with the `.venv` interpreter and `bots/goldrush/src` and
-  `sdk/python` marked as Sources Root.
+---
 
-## How we improve the bot
-
-Follow [CLAUDE.md](CLAUDE.md). In short:
-
-1. `make snapshot V=<n>` to freeze the current version.
-2. Change **one** thing (usually a number in `config.h`), in both C++ and Python.
-3. `make eval OPPONENT=goldrush-cpp-v<n>` — keep the change only if it wins ≥ 10 / 18.
-4. `make eval` against the starter: no drop in wins, `errors=0`, `fuel_warnings=0`.
-5. Log the result in [CHANGELOG.md](CHANGELOG.md), then `make bundle` and upload.
-
-Every ladder match group is analysed in [docs/MATCH_LOG.md](docs/MATCH_LOG.md).
-See also [docs/PROBLEM_AND_SOLUTIONS.md](docs/PROBLEM_AND_SOLUTIONS.md) and
-[docs/STRATEGY.md](docs/STRATEGY.md).
+Built by **Vatsal Pareshkumar**, BSc Artificial Intelligence, De Montfort University · [GitHub](https://github.com/userVatsal) · [LinkedIn](https://linkedin.com/in/uservatsal)

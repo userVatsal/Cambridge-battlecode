@@ -2,7 +2,9 @@
 
 **A bot that plays a strategy game on its own, improved over nine tested versions.**
 
-![Goldrush on a computer and a phone, drawn as a pixel gold mine](docs/images/showcase.png)
+[![Goldrush on a computer and a phone, drawn as a pixel gold mine](docs/images/showcase.png)](https://goldrush-bot.vercel.app)
+
+**[See Goldrush live](https://goldrush-bot.vercel.app)**
 
 Built by team **Hidden Gold Clusters** for [Cambridge Battlecode](https://2026a.battlecode.co.uk), autumn 2026. Two bots pick characters, clear camps, and race to hand in 1,000 gems. The bot has to make every decision by itself, within a strict computing limit.
 

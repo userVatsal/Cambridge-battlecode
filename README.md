@@ -22,6 +22,13 @@ decisions, file for file.
 | v8 | C++ | 18 / 18 | winners' draft (Cassi+Issac, Stellar, Ren, Tavi, Ryth) from 50 top-team games; 11 / 18 vs v7 |
 | v9 | **C++** | **18 / 18** | shop at 150 unspent gold (winners spend ~90% of gold, from 3,160 top-team games); 12 / 18 vs v8 |
 
+## See the story
+
+![How the bot improved over nine versions](docs/screenshot.png)
+
+`web/` is a page showing every version, what changed, and the ideas that failed. Open it with
+`python3 -m http.server -d web 8000`, then go to <http://localhost:8000>.
+
 ## Quick start
 
 ```bash

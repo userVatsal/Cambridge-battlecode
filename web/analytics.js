@@ -38,6 +38,9 @@ function ask() {
   document.body.append(box);
 }
 
+// Pages call window.track?.(), so they still work when a blocker stops this file. Never pass what someone typed or pasted.
+window.track = (name, params) => { if (loaded && choice === 'yes') window.gtag('event', name, params); };
+
 if (live) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; load('/_vercel/insights/script.js'); }
 document.querySelector('#cookies').addEventListener('click', ask);
 if (choice === 'yes') start(); else if (choice !== 'no') ask();

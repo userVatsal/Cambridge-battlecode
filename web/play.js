@@ -43,9 +43,10 @@ function hud() {
   if ($('#say').textContent !== say) $('#say').textContent = say; if (left <= 10 && playing) $('#say').textContent = `${left} seconds left.`;
 }
 function order(goal) { const me = game.diggers[0]; if (!playing || me.dead || !goal) return; if (goal.kind === 'bank' && !me.gems) { $('#say').textContent = 'You have no gold to hand in yet.'; return; } me.goal = goal; marker = goal.kind === 'camp' ? goal.camp : goal.kind === 'bank' ? ALTAR : me.base; hud(); }
-function start(level) { game = newGame(); hard = level === 'hard'; playing = true; from = places(); marker = null; last = performance.now(); $('#panel').hidden = true; hud(); $('.game').scrollIntoView({ block: 'center' }); requestAnimationFrame(frame); }
+function start(level) { window.track?.('game_start', { level }); game = newGame(); hard = level === 'hard'; playing = true; from = places(); marker = null; last = performance.now(); $('#panel').hidden = true; hud(); $('.game').scrollIntoView({ block: 'center' }); requestAnimationFrame(frame); }
 function end() {
   playing = false; $('#say').textContent = 'Play again?'; const [me, bot] = game.diggers, score = `${me.banked} to ${bot.banked}`;
+  window.track?.(game.winner === 0 ? 'game_won' : game.winner === 'draw' ? 'game_drawn' : 'game_lost', { level: hard ? 'hard' : 'easy', value: me.banked });
   if (game.winner === 0) panel('You won!', hard ? `${score} against the fixed bot. Nicely dug.` : `${score}. Now try the hard bot. It stays home until it's healed.`);
   else panel(game.winner === 'draw' ? 'A draw' : 'The bot won', `${score}. Tip: hand in before you go home to heal, and grab the 25s when you're healthy.`);
 }

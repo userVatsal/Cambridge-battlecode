@@ -2,20 +2,28 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Goldrush: how a game bot went from 14 wins to 18</title>
-<meta name="description" content="Nine versions of a Cambridge Battlecode bot, what changed in each, and the ideas that failed.">
+<title>Goldrush: can you out-dig the bot?</title>
+<meta name="description" content="Play a one-minute mining game against a bot, then see how nine versions took it from 14 wins to 18.">
 <meta name="theme-color" content="#8ad1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h2v5H7v2H1V7H0V2h2z' fill='%23ffc928'/%3E%3Cpath d='M2 2h2v1H3v1H2z' fill='%23fff0a0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="sky"><div class="wrap">
-  <header><a class="logo" href="#">Goldrush</a><nav><a href="#failed">What failed</a><a href="https://github.com/userVatsal/Cambridge-battlecode">GitHub</a></nav></header>
-  <div class="scene"><h1>Dig until it stops losing</h1><p class="lead">A bot that plays a team strategy game on its own. Each layer is a version, and each nugget is a win out of 18 games against the official starter bot.</p>
-  <svg viewBox="0 0 60 36" aria-hidden="true"><path d="M8 34h44v2H8zM14 14h4v20h-4zM42 14h4v20h-4zM10 10h40v5H10z" fill="#6b3f22"/><path d="M10 10h40v2H10z" fill="#8a5630"/><path d="M18 15h24v21H18z" fill="#1a0f12"/><path d="M29 15h2v10h-2z" fill="#cdb6a6"/><path d="M24 25h12v7H24z" fill="#5c6670"/><path d="M26 22h3v3h-3zm4-1h4v4h-4z" fill="#ffc928"/><path d="M25 32h3v3h-3zm7 0h3v3h-3z" fill="#2b2f36"/></svg></div>
+  <header><a class="logo" href="#">Goldrush</a><nav><a href="#story">The story</a><a href="https://github.com/userVatsal/Cambridge-battlecode">GitHub</a></nav></header>
+  <div class="play"><div class="intro"><h1>Out-dig the bot</h1><p class="lead">Dig gold, then carry it to the altar. First to 200 wins. It takes about a minute.</p></div>
+  <section class="game" aria-label="Game">
+    <div class="bars"><div class="you"><b>You</b><span id="you">0</span><i id="youbar"></i></div><div class="bot"><b>Bot</b><span id="bot">0</span><i id="botbar"></i></div></div>
+    <div class="field"><canvas id="map" aria-label="The map. You start at the bottom, the bot at the top, and the altar is in the middle."></canvas>
+      <div class="panel" id="panel"><h2 id="ptitle">Ready?</h2><p id="ptext">You're blue. Tap a gold pile to dig it. Hand in your gold before you run out of health, or you lose it.</p><button type="button" data-level="easy">Play the easy bot</button><button type="button" data-level="hard">Play the hard bot</button></div></div>
+    <p class="say" id="say" role="status">Tap a bot to start.</p>
+    <div class="acts"><button type="button" data-do="camp">Dig</button><button type="button" data-do="bank">Hand in</button><button type="button" data-do="heal">Go heal</button></div>
+  </section></div>
 </div></div>
 <div class="turf"></div>
 <main>
+<div class="wrap tale" id="story"><h2>The easy bot has a real bug</h2><p>It comes from this project. When it gets hurt, it walks home, then leaves before it has healed. The hard bot waits until it's healthy. That one fix won 14 of 18 games against the version before.</p><p>The real bot plays <a href="https://2026a.battlecode.co.uk">Cambridge Battlecode</a>, a bigger team strategy game where programs play each other. The game above is a small version made for your phone. Its bot uses the real bot's numbers for when to hand in gold and when to go home.</p>
+<h2>Nine versions, nine layers</h2><p>Each nugget is a win out of 18 real games against the official starter bot.</p></div>
 <div id="mine"></div>
 <div class="deep"><div class="wrap">
   <h2 id="failed">Dry holes</h2><p class="soft">A change needs at least 10 wins out of 18 against the previous version. These didn't get there.</p>
@@ -36,4 +44,5 @@ versions.forEach((v, i) => {
 });
 rejected.forEach(([idea, wins, against]) => { const li = el('li'), d = el('div'); d.append(el('b', '', idea), el('span', 'soft', `${wins} of ${TOTAL} against ${against}`)); li.append(d, nuggets(wins)); document.querySelector('#rej').append(li); });
 </script>
+<script type="module" src="play.js"></script>
 </body></html>

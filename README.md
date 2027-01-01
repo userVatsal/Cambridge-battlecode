@@ -2,11 +2,17 @@
 
 **A bot that plays a strategy game on its own, improved over nine tested versions.**
 
-[![Goldrush on a computer and a phone, drawn as a pixel gold mine](docs/images/showcase.png)](https://goldrush-bot.vercel.app)
+[![Goldrush on a computer and a phone, showing a small gold-digging game against the bot](docs/images/showcase.png)](https://goldrush-bot.vercel.app)
 
-**[See Goldrush live](https://goldrush-bot.vercel.app)**
+**[Play against the bot](https://goldrush-bot.vercel.app)**, on a phone or a computer. A game takes about a minute.
 
 Built by team **Hidden Gold Clusters** for [Cambridge Battlecode](https://2026a.battlecode.co.uk), autumn 2026. Two bots pick characters, clear camps, and race to hand in 1,000 gems. The bot has to make every decision by itself, within a strict computing limit.
+
+## Play it
+
+The web page has a small mining game. Dig gold, carry it to the altar, and get to 200 before the bot does. The easy bot has a real bug from v5: when hurt, it walks home and leaves before it has healed. The hard bot has the fix from v6.
+
+It's a small version made for phones, not the competition's engine. Its bot uses the real bot's numbers for when to hand in gold and when to go home, and a test checks that they match.
 
 ## From 14 wins to 18
 
@@ -38,7 +44,7 @@ New ideas had to win at least 10 of 18 games against the previous version. These
 
 ## Run it
 
-See the story as a web page:
+Play the small game and read the story:
 
 ```bash
 git clone https://github.com/userVatsal/Cambridge-battlecode && cd Cambridge-battlecode
@@ -61,7 +67,7 @@ make bundle     # package it for upload
 | `bots/goldrush-cpp/src/` | The C++ bot that gets submitted |
 | `bots/goldrush/src/` | The same bot in Python |
 | `tools/` | Match runner and analysis of other teams' games |
-| `web/` | The mine |
+| `web/` | The phone game and the nine layers |
 | [`CHANGELOG.md`](CHANGELOG.md) | Every experiment, including the failures |
 | [`docs/GUIDE.md`](docs/GUIDE.md) | Full setup, editor and workflow guide |
 | [`docs/MATCH_LOG.md`](docs/MATCH_LOG.md) | What each batch of matches taught us |

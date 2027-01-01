@@ -29,7 +29,7 @@
   <h2 id="failed">Dry holes</h2><p class="soft">A change needs at least 10 wins out of 18 against the previous version. These didn't get there.</p>
   <ul class="dry" id="rej"></ul><p class="soft">18 games is a small sample, so 10 or 11 wins is a hint, not proof.</p>
   <h2>What the digging showed</h2><p>Rewriting the bot in C++ didn't make it win more: v5 drew 9 games each with v4. The gains came from watching lost games and finding the bug behind them.</p>
-  <footer>Team Hidden Gold Clusters, Cambridge Battlecode, autumn 2026.</footer>
+  <footer>Team Hidden Gold Clusters, Cambridge Battlecode, autumn 2026.<p class="counts">Vercel counts visits to this page without cookies. If you say yes, Google Analytics also shows us how the page is used, with cookies that last up to two years. <button type="button" id="cookies">Cookie choice</button></p></footer>
 </div></div>
 </main>
 <script type="module">
@@ -45,4 +45,5 @@ versions.forEach((v, i) => {
 rejected.forEach(([idea, wins, against]) => { const li = el('li'), d = el('div'); d.append(el('b', '', idea), el('span', 'soft', `${wins} of ${TOTAL} against ${against}`)); li.append(d, nuggets(wins)); document.querySelector('#rej').append(li); });
 </script>
 <script type="module" src="play.js"></script>
+<script type="module" src="analytics.js"></script>
 </body></html>

@@ -1,0 +1,9 @@
+# Cloudflare publishes only the files named here.
+/*
+!/index.html
+!/analytics.js
+!/data.js
+!/game.js
+!/play.js
+!/style.css
+!/fonts

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "goldrush-bot",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
